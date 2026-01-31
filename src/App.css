@@ -1,0 +1,223 @@
+/* ===== RESET + BACKGROUND ===== */
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f2f4f7;
+}
+
+/* ===== BIG BOX (bao ngoài) ===== */
+.big-box {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 40px;
+}
+
+/* ===== MAIN BOX ===== */
+.box {
+  background: #fff;
+  width: 420px;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* ===== TITLE ===== */
+.title {
+  text-align: center;
+  color: #b91c1c;
+  letter-spacing: 4px;
+  margin-bottom: 25px;
+}
+
+/* ===== SEARCH + CREATE ===== */
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.form-control {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+/* CREATE BUTTON */
+.btn-create {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 0 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-create:hover {
+  background: #1e40af;
+}
+
+/* ===== FILTERS ===== */
+.filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.filters button {
+  flex: 1;
+  padding: 8px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: #fff;
+  cursor: pointer;
+}
+
+.filters button.active {
+  background: white;              
+  color: #000;                    
+  border: 2px solid rgb(52, 180, 52); 
+}
+
+/* ===== TODO LIST ===== */
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.todo-item:hover {
+  background: #f9fafb;
+}
+
+/* DONE TODO */
+.todo-item.done {
+  border: 2px solid #3b77ef;
+}
+
+.todo-item.done span {
+  text-decoration: line-through;
+  color: #6b7280;
+}
+
+/* ===== ACTION BUTTONS ===== */
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn {
+  border: none;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn.edit {
+  background: #4351ee;
+  color: white;
+}
+
+.btn.delete {
+  background: #dc2626;
+  color: white;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+}
+
+.modal {
+  background: white;
+  width: 340px;
+  padding: 22px;
+  border-radius: 10px;
+}
+
+.modal h3 {
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+/* MODAL INPUT */
+.modal-input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.modal-input.error {
+  border: 1px solid red;
+}
+
+/* ERROR TEXT */
+.error-text {
+  color: red;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* MODAL BUTTONS */
+.modal-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+
+.btn-close {
+  background: #e5e7eb;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+/* ===== DELETE CONFIRM TEXT ===== */
+.delete-test {
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+/* ===== DELETE CONFIRM BUTTON ===== */
+.btn-delete-confirm {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-delete-confirm:hover {
+  background: #b91c1c;
+}
+.no-result {
+  text-align: center;
+  color: #9ca3af;
+  font-style: italic;
+  margin-top: 10px;
+}
