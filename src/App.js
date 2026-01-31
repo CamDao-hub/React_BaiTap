@@ -3,10 +3,10 @@ import "./App.css";
 
 function App() {
   const [todos, setTodos] = useState([
-    { text: "Go to supermarket", done: false },
-    { text: "Do homework", done: true },
-    { text: "Play game", done: false },
-    { text: "Read novel", done: false },
+    { id: 1, text: "Go to supermarket", done: false },
+    { id: 2, text: "Do homework", done: false },
+    { id: 3, text: "Play game", done: false },
+    { id: 4, text: "Read novel", done: false },
   ]);
 
   const [filter, setFilter] = useState("all");
@@ -20,12 +20,12 @@ function App() {
 
   // ===== DELETE MODAL =====
   const [showDeleteModal, setShowDeleteModal] = useState(false);
-  const [deleteIndex, setDeleteIndex] = useState(null);
+  const [deleteId, setDeleteId] = useState(null);
 
   // ===== EDIT MODAL =====
   const [showEditModal, setShowEditModal] = useState(false);
   const [editTodo, setEditTodo] = useState("");
-  const [editIndex, setEditIndex] = useState(null);
+  const [editId, setEditId] = useState(null);
 
   useEffect(() => {
     if ((showModal || showEditModal) && inputRef.current) {
@@ -34,10 +34,12 @@ function App() {
   }, [showModal, showEditModal]);
 
   // ===== TOGGLE DONE =====
-  const toggleTodo = (index) => {
-    const newTodos = [...todos];
-    newTodos[index].done = !newTodos[index].done;
-    setTodos(newTodos);
+  const toggleTodo = (id) => {
+    setTodos(
+      todos.map(todo =>
+        todo.id === id ? { ...todo, done: !todo.done } : todo
+      )
+    );
   };
 
   // ===== FILTER + SEARCH =====
@@ -51,7 +53,6 @@ function App() {
     ) {
       return false;
     }
-
     return true;
   });
 
@@ -61,38 +62,51 @@ function App() {
       setError(true);
       return;
     }
-    setTodos([...todos, { text: newTodo, done: false }]);
+
+    setTodos([
+      ...todos,
+      {
+        id: Date.now(),
+        text: newTodo,
+        done: false,
+      },
+    ]);
+
     setNewTodo("");
     setError(false);
     setShowModal(false);
   };
 
   // ===== DELETE TODO =====
-  const openDeleteModal = (index) => {
-    setDeleteIndex(index);
+  const openDeleteModal = (id) => {
+    setDeleteId(id);
     setShowDeleteModal(true);
   };
 
   const confirmDelete = () => {
-    setTodos(todos.filter((_, i) => i !== deleteIndex));
+    setTodos(todos.filter(todo => todo.id !== deleteId));
     setShowDeleteModal(false);
-    setDeleteIndex(null);
+    setDeleteId(null);
   };
 
-  // ===== UPDATE TODO =====
-  const openEditModal = (index) => {
-    setEditIndex(index);
-    setEditTodo(todos[index].text);
+  // ===== EDIT TODO =====
+  const openEditModal = (todo) => {
+    setEditId(todo.id);
+    setEditTodo(todo.text);
     setShowEditModal(true);
   };
 
   const confirmEdit = () => {
     if (editTodo.trim() === "") return;
-    const newTodos = [...todos];
-    newTodos[editIndex].text = editTodo;
-    setTodos(newTodos);
+
+    setTodos(
+      todos.map(todo =>
+        todo.id === editId ? { ...todo, text: editTodo } : todo
+      )
+    );
+
     setShowEditModal(false);
-    setEditIndex(null);
+    setEditId(null);
     setEditTodo("");
   };
 
@@ -142,29 +156,29 @@ function App() {
           {filteredTodos.length === 0 ? (
             <p className="no-result">No search found</p>
           ) : (
-            filteredTodos.map((todo, index) => (
+            filteredTodos.map((todo) => (
               <div
-                key={index}
+                key={todo.id}
                 className={`todo-item ${todo.done ? "done" : ""}`}
               >
-                <span onClick={() => toggleTodo(index)}>
+                <span onClick={() => toggleTodo(todo.id)}>
                   {todo.text}
                 </span>
 
                 <div className="actions">
                   <button
-                    className="btn edit"
-                    onClick={() => openEditModal(index)}
-                  >
-                    <i className="bi bi-pencil-square"></i>
-                  </button>
+  className="btn edit"
+  onClick={() => openEditModal(todo)}
+>
+  <i className="bi bi-pencil-square"></i>
+</button>
 
-                  <button
-                    className="btn delete"
-                    onClick={() => openDeleteModal(index)}
-                  >
-                    <i className="bi bi-trash"></i>
-                  </button>
+<button
+  className="btn delete"
+  onClick={() => openDeleteModal(todo.id)}
+>
+  <i className="bi bi-trash"></i>
+</button>
                 </div>
               </div>
             ))
@@ -220,7 +234,10 @@ function App() {
               <button className="btn-create" onClick={confirmEdit}>
                 Update
               </button>
-              <button className="btn-close" onClick={() => setShowEditModal(false)}>
+              <button
+                className="btn-close"
+                onClick={() => setShowEditModal(false)}
+              >
                 Cancel
               </button>
             </div>
@@ -238,7 +255,10 @@ function App() {
             </p>
 
             <div className="modal-actions">
-              <button className="btn-delete-confirm" onClick={confirmDelete}>
+              <button
+                className="btn-delete-confirm"
+                onClick={confirmDelete}
+              >
                 Delete
               </button>
               <button
